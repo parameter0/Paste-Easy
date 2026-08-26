@@ -2,6 +2,20 @@
 
 Paste Easy 是一个 macOS 剪贴板历史工具。它运行在菜单栏中，自动记录最近复制的文本和图片，并通过全局快捷键快速搜索、选择和再次粘贴。
 
+## 界面预览
+
+菜单栏图标：
+
+<p align="center">
+  <img src="docs/images/paste-easy-icon.png" alt="Paste Easy 菜单栏图标" width="73">
+</p>
+
+剪贴板历史面板：
+
+<p align="center">
+  <img src="docs/images/clipboard-history.png" alt="Paste Easy 剪贴板历史面板" width="520">
+</p>
+
 ## 功能
 
 - 支持文本剪贴板历史
