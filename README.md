@@ -6,15 +6,11 @@ Paste Easy 是一个 macOS 剪贴板历史工具。它运行在菜单栏中，�
 
 菜单栏图标：
 
-<p align="center">
-  <img src="docs/images/paste-easy-icon.png" alt="Paste Easy 菜单栏图标" width="73">
-</p>
+![Paste Easy 菜单栏图标](docs/images/paste-easy-icon.png)
 
 剪贴板历史面板：
 
-<p align="center">
-  <img src="docs/images/clipboard-history.png" alt="Paste Easy 剪贴板历史面板" width="520">
-</p>
+![Paste Easy 剪贴板历史面板](docs/images/clipboard-history.png)
 
 ## 功能
 
@@ -27,8 +23,6 @@ Paste Easy 是一个 macOS 剪贴板历史工具。它运行在菜单栏中，�
 - 快捷键可以在设置中修改
 - 图片以 PNG 文件保存在本机，单张图片最大支持 20 MB
 - 不联网上传剪贴板内容，历史记录只保存在当前 Mac
- 
-
 
 ## 系统要求
 
