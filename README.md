@@ -13,6 +13,8 @@ Paste Easy 是一个 macOS 剪贴板历史工具。它运行在菜单栏中，�
 - 快捷键可以在设置中修改
 - 图片以 PNG 文件保存在本机，单张图片最大支持 20 MB
 - 不联网上传剪贴板内容，历史记录只保存在当前 Mac
+  <img width="520" height="652" alt="image" src="https://github.com/user-attachments/assets/94aec31f-893a-42c8-8cf9-76c183c99f9f" />
+
 
 ## 系统要求
 
