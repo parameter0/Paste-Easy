@@ -48,11 +48,17 @@ final class ClipboardPanelController: NSObject, NSWindowDelegate {
             previousApplication = frontmostApplication
         }
 
-        viewModel.resetSearch()
+        viewModel.prepareForPresentation()
         NSApp.activate(ignoringOtherApps: true)
         window.center()
         window.makeKeyAndOrderFront(nil)
         installKeyboardMonitorIfNeeded()
+
+        // 窗口复用时 SwiftUI onAppear 不会再触发，这里显式滚回顶部。
+        // 放到下一个 runloop，确保窗口已显示、列表已完成布局。
+        DispatchQueue.main.async { [weak self] in
+            self?.viewModel.requestScrollToTop()
+        }
     }
 
     func toggle() {

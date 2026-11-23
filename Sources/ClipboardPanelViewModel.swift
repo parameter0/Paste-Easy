@@ -12,6 +12,9 @@ final class ClipboardPanelViewModel: ObservableObject {
 
     @Published private(set) var selectedItemID: ClipboardItem.ID?
 
+    /// 每次面板显示时更新一次，驱动列表滚动回顶部。
+    @Published private(set) var scrollToTopSignal = UUID()
+
     private unowned let store: ClipboardStore
     private var cancellables = Set<AnyCancellable>()
 
@@ -48,6 +51,7 @@ final class ClipboardPanelViewModel: ObservableObject {
     }
 
     func showLatestSelection() {
+        scrollToTopSignal = UUID()
         syncSelection()
     }
 
@@ -99,6 +103,17 @@ final class ClipboardPanelViewModel: ObservableObject {
     func resetSearch() {
         searchText = ""
         syncSelection()
+    }
+
+    /// 每次面板打开前调用：清空搜索，选中最新一条。
+    func prepareForPresentation() {
+        searchText = ""
+        selectedItemID = filteredItems.first?.id
+    }
+
+    /// 窗口显示后调用：触发列表滚回顶部。
+    func requestScrollToTop() {
+        scrollToTopSignal = UUID()
     }
 
     private func syncSelection() {

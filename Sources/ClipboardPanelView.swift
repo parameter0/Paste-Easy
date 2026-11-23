@@ -18,20 +18,35 @@ struct ClipboardPanelView: View {
             if viewModel.filteredItems.isEmpty {
                 emptyState
             } else {
-                ScrollView {
-                    LazyVStack(spacing: 8) {
-                        ForEach(viewModel.filteredItems) { item in
-                            ClipboardRow(
-                                item: item,
-                                image: viewModel.image(for: item),
-                                isSelected: item.id == viewModel.selectedItemID,
-                                onSelect: {
-                                    viewModel.select(item)
-                                }
-                            )
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        // 非惰性的顶部锚点，避免 LazyVStack 中首行未实例化导致 scrollTo 失效
+                        Color.clear
+                            .frame(height: 0)
+                            .id(Self.topAnchorID)
+
+                        LazyVStack(spacing: 8) {
+                            ForEach(viewModel.filteredItems) { item in
+                                ClipboardRow(
+                                    item: item,
+                                    image: viewModel.image(for: item),
+                                    isSelected: item.id == viewModel.selectedItemID,
+                                    onSelect: {
+                                        viewModel.select(item)
+                                    }
+                                )
+                                .id(item.id)
+                            }
                         }
+                        .padding(.vertical, 4)
                     }
-                    .padding(.vertical, 4)
+                    .onChange(of: viewModel.scrollToTopSignal) { _ in
+                        searchFocused = true
+                        scrollToTop(proxy: proxy)
+                    }
+                    .onAppear {
+                        scrollToTop(proxy: proxy)
+                    }
                 }
             }
         }
@@ -42,6 +57,13 @@ struct ClipboardPanelView: View {
             viewModel.showLatestSelection()
         }
         .background(Color(nsColor: .windowBackgroundColor))
+    }
+
+    /// 面板每次显示时把列表滚回最上方（最新内容在顶部）。
+    private static let topAnchorID = "clipboard-list-top"
+
+    private func scrollToTop(proxy: ScrollViewProxy) {
+        proxy.scrollTo(Self.topAnchorID, anchor: .top)
     }
 
     private var header: some View {
